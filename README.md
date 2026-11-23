@@ -1,6 +1,6 @@
 # Batalla Naval contra una computadora que piensa
 
-Proyecto Final de ICCP. Es un juego de Batalla Naval con interfaz gráfica (Pygame) en el que juegas contra la computadora, que tiene tres niveles de inteligencia. Con el botón "Ver qué piensa la IA" puedes ver en vivo el "mapa de calor" donde la computadora cree que están tus barcos.
+Programa basado en el juego de mesa "Batalla Naval"- con interfaz gráfica (Pygame) en el que juegas contra la computadora, que tiene tres niveles de inteligencia.  A su vez contiene estadísticas de las partidas anteriores y también una sección en donde se pueden visualizar las aproximaciones de movimientos de la computadora.
 
 ## Cómo ejecutarlo
 
@@ -76,3 +76,4 @@ Estos son valores de la simulación. Usa el botón "Comparar las IAs" para gener
 ## Uso de IA
 
 Se usó **Claude** para generar la estructura inicial del código.
+
