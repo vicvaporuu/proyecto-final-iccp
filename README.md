@@ -5,6 +5,9 @@ Programa basado en el juego de mesa "Batalla Naval"- con interfaz gráfica (Pyga
 ## Cómo ejecutarlo
 
 1. Instalar Python 3.10 o superior.
+   ```bash
+   Para verificar la versión, usar python --version en la terminal
+   ```
 2. Instalar las librerías:
    ```bash
    python -m pip install -r requirements.txt
