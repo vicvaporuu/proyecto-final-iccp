@@ -1,6 +1,6 @@
-# Batalla Naval contra una computadora que piensa
+# Buscaminas en consola 
 
-Programa basado en el juego de mesa "Batalla Naval", con interfaz gráfica (Pygame), en el que juegas contra la computadora, que tiene tres niveles de inteligencia. También contiene estadísticas de las partidas anteriores y una sección donde se pueden visualizar las aproximaciones de movimientos de la computadora.
+Juego de Buscaminas hecho en Python que se juega en la consola. El jugador descubre casillas de un tablero en el que hay minas escondidas al azar. Gana si descubre todas las casillas seguras y pierde si descubre una mina, junto con la posibilidad de marcar banderas en casillas en donde podrian estar las minas.
 
 ## Cómo ejecutarlo
 
@@ -15,92 +15,145 @@ Programa basado en el juego de mesa "Batalla Naval", con interfaz gráfica (Pyga
      python3 --version
      ```
 
-2. (Recomendado) Crear y activar un entorno virtual. En algunas distribuciones de Linux es obligatorio, porque `pip` no permite instalar paquetes de forma global.
+2. Ejecutar el juego
 
-   - Windows:
-     ```bash
-     python -m venv venv
-     venv\Scripts\activate
-     ```
-   - Linux / macOS:
-     ```bash
-     python3 -m venv venv
-     source venv/bin/activate
+    ```bash
+     python buscaminas_consola.py
      ```
 
-3. Instalar las librerías:
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-4. Jugar:
-   ```bash
-   python main.py
-   ```
-
-5. (Opcional) Correr las pruebas automáticas:
-   ```bash
-   python pruebas.py
-   ```
-
-6. (Opcional) Simular las IAs desde la consola y generar la gráfica:
-   ```bash
-   python estadisticas.py
-   ```
-
-> Con el entorno virtual activado (se ve `(venv)` en la terminal), el comando `python` funciona también en Linux. Si abres una terminal nueva, hay que volver a activarlo.
 
 ## Cómo se juega
 
-1. Si es tu primera vez, entra a **Cómo jugar** (tutorial). Luego elige el nivel de la IA.
-2. **Ubica tu flota.** Con clic izquierdo colocas el barco y con clic derecho (o la tecla `R`) lo giras. El botón **Aleatorio** coloca los barcos que te falten.
-3. **Batalla.** Haz clic en el tablero enemigo para disparar. Después dispara la computadora; su último disparo se marca en amarillo.
-4. Con la tecla `M`, o el botón, ves el mapa de calor de la IA sobre tu tablero.
-5. Ficha blanca = agua, ficha roja = tocado. Los barcos hundidos aparecen en rojo oscuro.
-6. La tecla `S` activa o silencia el sonido.
-7. Al terminar, la partida se guarda en `datos/estadisticas.json`.
+**1. Ejecutar el juego**
+
+Especificado anteriormente
+
+**2. Leer el tablero**
+
+Al empezar, todas las casillas están tapadas. Las filas y las columnas se numeran desde 0:
+
+```
+   0 1 2 3 4 5 
+0  # # # # # # 
+1  # # # # # # 
+2  # # # # # # 
+3  # # # # # # 
+4  # # # # # # 
+```
+
+| Símbolo | Significado |
+|---|---|
+| `#` | Casilla tapada |
+| `F` | Casilla marcada con bandera |
+| `1` a `8` | Casilla descubierta: cantidad de minas en las casillas vecinas (incluidas las diagonales) |
+| (espacio) | Casilla descubierta sin minas alrededor |
+| `*` | Mina (solo se muestran al terminar la partida) |
+
+**3. Escribir una jugada**
+
+Cada turno el programa pide una jugada con el formato `acción fila columna`, separados por espacios:
+
+| Jugada | Qué hace |
+|---|---|
+| `d 2 3` | **Descubre** la casilla de la fila 2, columna 3 |
+| `b 0 1` | Pone una **bandera** en la fila 0, columna 1. Si ya tenía bandera, la quita |
+
+Una casilla con bandera no se puede descubrir hasta que se le quite la bandera.
+
+**4. Ejemplo de una partida**
+
+```
+Jugada (d fila col = descubrir, b fila col = bandera): d 4 3
+   0 1 2 3 4 5 
+0  # # # # # # 
+1  # # # # # # 
+2  # # # # # # 
+3  # # 1 1 1 # 
+4  # # 1   1 # 
+```
+
+Si descubres una casilla sin minas alrededor, se abren solas todas las vecinas, y si alguna de ellas también tiene 0, se sigue abriendo en cadena. En el ejemplo, la casilla (4, 3) estaba vacía y por eso aparecieron los números que la rodean.
+
+**5. Estrategia básica**
+
+- Un `1` en una casilla significa que **exactamente una** de sus vecinas tapadas tiene mina.
+- Si una casilla muestra un número y tiene justo esa cantidad de vecinas tapadas, todas esas vecinas son minas: márcalas con `F`.
+- Si ya marcaste todas las minas de un número, el resto de sus vecinas tapadas son seguras y puedes descubrirlas.
+
+**6. Fin del juego**
+
+- **Ganas** cuando descubres todas las casillas que no tienen mina. Se muestra `¡Ganaste!` y todas las minas aparecen como `*`.
+- **Pierdes** si descubres una casilla con mina. Se muestra `¡BOOM! Perdiste` y el tablero con todas las minas.
+
+**7. Mensajes de error**
+
+| Mensaje | Causa |
+|---|---|
+| `Entrada inválida. Ejemplo: c 2 3` | Falta algún dato, la acción no es `d` ni `b`, o las coordenadas no son números |
+| `Esa casilla no existe` | La fila o la columna están fuera del tablero |
+| `Esa casilla ya está descubierta o tiene bandera` | Intentaste descubrir una casilla que ya está abierta o marcada |
+
+**8. Cambiar el tamaño o la dificultad**
+
+En la primera línea de la función `main` están el número de filas, de columnas y de minas:
+
+```python
+filas, columnas, cantidad = 5, 6, 5
+```
+
+Cambia esos valores para tableros más grandes o con más minas. Con más de 10 columnas el encabezado se desalinea un poco.
 
 ## Requisitos del enunciado
 
-| Requisito | Dónde se cumple |
-|---|---|
-| Recibe datos del usuario | Clics para ubicar barcos y disparar, teclas, elección de nivel |
-| Al menos 3 funciones propias | Más de 40, repartidas en `tablero.py`, `ia.py`, `estadisticas.py` e `interfaz.py` |
-| Muestra o guarda resultados | Interfaz gráfica, historial en archivo JSON y gráfica PNG con matplotlib |
+**Requisitos funcionales**
+- Juego de Buscaminas que se ejecuta completamente en la terminal, sin librerías gráficas.
+- Tablero rectangular con minas ubicadas al azar (por defecto 5 filas × 6 columnas y 5 minas, configurable en `main`).
+- El jugador descubre casillas con `d fila columna` y marca o desmarca banderas con `b fila columna` (coordenadas desde 0).
+- Cada casilla descubierta muestra el número de minas vecinas. Las casillas con 0 minas alrededor se abren automáticamente en cadena.
+- El juego termina con **derrota** si se descubre una mina y con **victoria** si se descubren todas las casillas seguras. En ambos casos se muestran todas las minas (`*`).
+- Las entradas inválidas (formato incorrecto, casilla fuera del tablero, casilla ya descubierta) se rechazan sin que el programa se detenga.
+
+**Requisitos de programación**
+- Uso de listas anidadas para representar los tableros y de tuplas para las coordenadas.
+- Uso de ciclos `for` (anidados) y `while`, y de una variable bandera para el ciclo principal.
+- Descomposición en funciones con parámetros y valores de retorno.
+- Manejo de cadenas para leer la jugada (`split`, `int`) y para dibujar el tablero (concatenación).
 
 ## Estructura
 
-```
-proyecto iccp/
-├── main.py            ← punto de entrada
-├── tablero.py         ← reglas: tablero, barcos, disparos, quién perdió
-├── ia.py              ← las 3 IAs y el mapa de calor
-├── estadisticas.py    ← guardar partidas, simulación y gráfica
-├── interfaz.py        ← todo lo visual (Pygame): pantallas, tutorial, barcos y fichas
-├── sonidos.py         ← efectos de sonido generados con matemáticas (sin archivos de audio)
-├── pruebas.py         ← pruebas automáticas de la lógica
-├── requirements.txt   ← librerías necesarias (pygame-ce, matplotlib)
-└── datos/             ← estadisticas.json y comparacion_ias.png (se crean solos)
-```
+**Archivo:** `buscaminas.py` (único archivo). Se ejecuta con `python buscaminas.py`.
 
-La lógica (`tablero.py`, `ia.py`) **no depende** de la interfaz, así que se puede probar y explicar por separado.
+**Estructuras de datos** (tres listas de listas del mismo tamaño):
 
-## Las tres IAs
-
-| Nivel | Estrategia | Disparos promedio para ganar* |
+| Tablero | Contenido | Quién lo crea |
 |---|---|---|
-| Fácil | Dispara al azar | ~94 |
-| Medio | Cazar y rematar: busca en patrón de tablero de ajedrez y, al acertar, dispara a las casillas vecinas | ~55 |
-| Difícil | Mapa de probabilidades: para cada barco que falta, cuenta en cuántas posiciones podría estar y dispara a la casilla más probable | ~46 |
+| `minas` | `True` si hay mina, `False` si no | `crear_tablero` + `poner_minas` |
+| `numeros` | cantidad de minas vecinas (0 a 8) | `calcular_numeros` |
+| `visible` | lo que ve el jugador: `#` tapada, `F` bandera, número, espacio vacío o `*` | `crear_tablero` |
 
-\* Valores obtenidos en la simulación. Usa el botón **Comparar las IAs** para generarlos de nuevo.
+**Funciones**
+
+| Función | Qué hace |
+|---|---|
+| `crear_tablero(filas, columnas, valor)` | Construye una lista de listas llena con `valor` |
+| `poner_minas(tablero, cantidad)` | Sortea posiciones con `random.randint` hasta colocar `cantidad` minas sin repetir |
+| `vecinas_validas(f, c, filas, columnas)` | Retorna la lista de tuplas `(fila, columna)` de las vecinas que están dentro del tablero |
+| `calcular_numeros(minas)` | Retorna el tablero con el número de minas vecinas de cada casilla |
+| `mostrar(visible)` | Imprime el tablero con encabezado de columnas y número de fila |
+| `destapar(f, c, numeros, visible)` | Descubre una casilla y abre en cadena las vecinas de las casillas con 0. Retorna cuántas abrió |
+| `revelar_minas(minas, visible)` | Muestra todas las minas al terminar la partida |
+| `main()` | Ciclo principal del juego: lee la jugada, la valida, la aplica y revisa victoria o derrota |
+
+**Flujo del programa**
+1. `main` crea los tableros, coloca las minas y calcula los números.
+2. Ciclo `while jugando`: mostrar tablero → leer jugada → validar → aplicar.
+3. Si la casilla tiene mina, se pierde. Si es segura, `destapar` la abre y se suma al contador `descubiertas`.
+4. Se gana cuando `descubiertas` es igual al total de casillas menos las minas.
 
 ## Referencias
 
-- Documentación de pygame-ce: https://pyga.me/docs/
-- Documentación de matplotlib: https://matplotlib.org/stable/
-- Documentación de Python, módulos `random` y `json`: https://docs.python.org/3/
-- Estrategia de densidad de probabilidad para Batalla Naval: Nick Berry, *"Battleship"*, DataGenetics (2011). http://www.datagenetics.com/blog/december32011/
+- J. Gómez, A. Rodríguez, C. Cubides y C. Sierra. *Programación de Computadores*, Universidad Nacional de Colombia. Presentaciones del curso: Estructuras Cíclicas I (mientras / hacer-mientras), Estructuras Cíclicas II (para), Estructuras de Datos I (Cadenas), Estructuras de Datos II (Listas y Tuplas).
+
 
 ## Uso de IA
 
