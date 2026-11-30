@@ -16,10 +16,9 @@ Juego de Buscaminas hecho en Python que se juega en la consola. El jugador descu
      ```
 
 2. Ejecutar el juego
-
     ```bash
      python buscaminas_consola.py
-     ```
+    ```
 
 
 ## Cómo se juega
@@ -87,11 +86,9 @@ Si descubres una casilla sin minas alrededor, se abren solas todas las vecinas, 
 
 **7. Mensajes de error**
 
-| Mensaje | Causa |
-|---|---|
-| `Entrada inválida. Ejemplo: c 2 3` | Falta algún dato, la acción no es `d` ni `b`, o las coordenadas no son números |
-| `Esa casilla no existe` | La fila o la columna están fuera del tablero |
-| `Esa casilla ya está descubierta o tiene bandera` | Intentaste descubrir una casilla que ya está abierta o marcada |
+- Entrada inválida.`Ejemplo: c 2 3`: Falta algún dato, la acción no es `d` ni `b`, o las coordenadas no son números 
+- Esa casilla no existe: La fila o la columna están fuera del tablero 
+- Esa casilla ya está descubierta o tiene bandera: Intentaste descubrir una casilla que ya está abierta o marcada 
 
 **8. Cambiar el tamaño o la dificultad**
 
@@ -121,34 +118,19 @@ Cambia esos valores para tableros más grandes o con más minas. Con más de 10 
 
 ## Estructura
 
-**Archivo:** `buscaminas.py` (único archivo). Se ejecuta con `python buscaminas.py`.
-
-**Estructuras de datos** (tres listas de listas del mismo tamaño):
-
-| Tablero | Contenido | Quién lo crea |
-|---|---|---|
-| `minas` | `True` si hay mina, `False` si no | `crear_tablero` + `poner_minas` |
-| `numeros` | cantidad de minas vecinas (0 a 8) | `calcular_numeros` |
-| `visible` | lo que ve el jugador: `#` tapada, `F` bandera, número, espacio vacío o `*` | `crear_tablero` |
+**Archivo:** `buscaminas_consola.py`
 
 **Funciones**
 
-| Función | Qué hace |
-|---|---|
-| `crear_tablero(filas, columnas, valor)` | Construye una lista de listas llena con `valor` |
-| `poner_minas(tablero, cantidad)` | Sortea posiciones con `random.randint` hasta colocar `cantidad` minas sin repetir |
-| `vecinas_validas(f, c, filas, columnas)` | Retorna la lista de tuplas `(fila, columna)` de las vecinas que están dentro del tablero |
-| `calcular_numeros(minas)` | Retorna el tablero con el número de minas vecinas de cada casilla |
-| `mostrar(visible)` | Imprime el tablero con encabezado de columnas y número de fila |
-| `destapar(f, c, numeros, visible)` | Descubre una casilla y abre en cadena las vecinas de las casillas con 0. Retorna cuántas abrió |
-| `revelar_minas(minas, visible)` | Muestra todas las minas al terminar la partida |
-| `main()` | Ciclo principal del juego: lee la jugada, la valida, la aplica y revisa victoria o derrota |
+- `crear_tablero`: crea un tablero (lista de listas) lleno con un valor.
+- `poner_minas`: coloca las minas al azar.
+- `vecinas_validas`: da las casillas vecinas que existen.
+- `calcular_numeros`: cuenta las minas vecinas de cada casilla.
+- `mostrar`: imprime el tablero.
+- `destapar`: descubre una casilla y abre las vecinas si no hay minas cerca.
+- `revelar_minas`: muestra todas las minas al terminar.
+- `main`: controla el juego de principio a fin.
 
-**Flujo del programa**
-1. `main` crea los tableros, coloca las minas y calcula los números.
-2. Ciclo `while jugando`: mostrar tablero → leer jugada → validar → aplicar.
-3. Si la casilla tiene mina, se pierde. Si es segura, `destapar` la abre y se suma al contador `descubiertas`.
-4. Se gana cuando `descubiertas` es igual al total de casillas menos las minas.
 
 ## Referencias
 
