@@ -152,7 +152,7 @@ Cambia esos valores para tableros más grandes o con más minas. Con más de 10 
 
 ## Referencias
 
-- J. Gómez, A. Rodríguez, C. Cubides y C. Sierra. *Programación de Computadores*, Universidad Nacional de Colombia. Presentaciones del curso: Estructuras Cíclicas I (mientras / hacer-mientras), Estructuras Cíclicas II (para), Estructuras de Datos I (Cadenas), Estructuras de Datos II (Listas y Tuplas).
+- J. Gómez, A. Rodríguez, C. Cubides y C. Sierra. Universidad Nacional de Colombia. Presentaciones del curso: Estructuras Cíclicas I (mientras / hacer-mientras), Estructuras Cíclicas II (para), Estructuras de Datos I (Cadenas), Estructuras de Datos II (Listas y Tuplas), Estructuras de Datos IV (Arreglos y Matrices)
 
 
 ## Uso de IA
