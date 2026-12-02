@@ -18,7 +18,7 @@ def poner_minas(tablero, cantidad):
     while puestas < cantidad:
         f = random.randint(0, filas - 1)
         c = random.randint(0, columnas - 1)
-        if tablero[f][c] == False:
+        if not tablero[f][c]:               #con == False funciona, pero con not se usa el valor de verdad directamente
             tablero[f][c] = True          # asignación, no comparación
             puestas += 1
     return tablero
@@ -93,7 +93,9 @@ def revelar_minas(minas, visible):
 
 def main():
     filas, columnas, cantidad = 5, 6, 5
-
+    if cantidad < 0 or cantidad >= filas * columnas or filas < 1 or columnas < 1: #esto porque no pueden haber más minas que casillas, ni menos de 0
+        print("Error: parámetros inválidos")
+        return
     minas = crear_tablero(filas, columnas, False)
     poner_minas(minas, cantidad)
     numeros = calcular_numeros(minas)
@@ -102,7 +104,7 @@ def main():
     seguras = filas * columnas - cantidad
     descubiertas = 0
     jugando = True
-
+    
     while jugando:
         mostrar(visible)
         entrada = input("Jugada (d fila col = descubrir, b fila col = bandera): ").split()
@@ -137,6 +139,5 @@ def main():
                     jugando = False
 
     mostrar(visible)
-
 
 main()
