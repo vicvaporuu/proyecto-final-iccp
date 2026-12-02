@@ -100,25 +100,6 @@ filas, columnas, cantidad = 5, 6, 5
 
 Cambia esos valores para tableros más grandes o con más minas. Con más de 10 columnas el encabezado se desalinea un poco.
 
-## Requisitos del enunciado
-
-**Requisitos funcionales**
-- Juego de Buscaminas que se ejecuta completamente en la terminal, sin librerías gráficas.
-- Tablero rectangular con minas ubicadas al azar (por defecto 5 filas × 6 columnas y 5 minas, configurable en `main`).
-- El jugador descubre casillas con `d fila columna` y marca o desmarca banderas con `b fila columna` (coordenadas desde 0).
-- Cada casilla descubierta muestra el número de minas vecinas. Las casillas con 0 minas alrededor se abren automáticamente en cadena.
-- El juego termina con **derrota** si se descubre una mina y con **victoria** si se descubren todas las casillas seguras. En ambos casos se muestran todas las minas (`*`).
-- Las entradas inválidas (formato incorrecto, casilla fuera del tablero, casilla ya descubierta) se rechazan sin que el programa se detenga.
-
-**Requisitos de programación**
-- Uso de listas anidadas para representar los tableros y de tuplas para las coordenadas.
-- Uso de ciclos `for` (anidados) y `while`, y de una variable bandera para el ciclo principal.
-- Descomposición en funciones con parámetros y valores de retorno.
-- Manejo de cadenas para leer la jugada (`split`, `int`) y para dibujar el tablero (concatenación).
-
-## Estructura
-
-**Archivo:** `buscaminas_consola.py`
 
 **Funciones**
 
@@ -130,6 +111,13 @@ Cambia esos valores para tableros más grandes o con más minas. Con más de 10 
 - `destapar`: descubre una casilla y abre las vecinas si no hay minas cerca.
 - `revelar_minas`: muestra todas las minas al terminar.
 - `main`: controla el juego de principio a fin.
+
+## Contribución de cada integrante
+
+| Integrante | Usuario de GitHub | Tareas realizadas |
+|---|---|---|
+| Victor Manuel Gómez Cespedes | @vicvaporuu | Revisión de código junto con comentarios, desarrollo del código, video |
+| Laura Sofía Riveros Rodríguez  | @Dinamic5012 | Reporte técnico, desarrollo del código, video | 
 
 
 ## Referencias
