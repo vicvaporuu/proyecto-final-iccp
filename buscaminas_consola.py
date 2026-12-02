@@ -20,7 +20,7 @@ def poner_minas(tablero, cantidad):
         c = random.randint(0, columnas - 1)
         if not tablero[f][c]:               #con == False funciona, pero con not se usa el valor de verdad directamente
             tablero[f][c] = True          # asignación, no comparación
-            puestas += 1
+            puestas += 1                #importante, si no, el ciclo es infinito
     return tablero
 
 
